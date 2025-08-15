@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ICC Brand Colors */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    
+    /* ICC Primary Blue */
+    --primary: 217 91% 60%;
+    --primary-foreground: 210 40% 98%;
+    
+    /* ICC Secondary Colors */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    
+    /* Status Colors */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 217 91% 60%;
+    --radius: 0.5rem;
+    
+    /* Success & Warning */
+    --success: 142.1 76.2% 36.3%;
+    --success-foreground: 355.7 100% 97.3%;
+    --warning: 32.5 94.6% 43.7%;
+    --warning-foreground: 210 40% 98%;
+    
+    /* Light Sky Blue Theme for Welcome/Auth */
+    --welcome-bg: 210 100% 98%; /* brighter ~#F7FCFF */
+    --welcome-card: 210 40% 99%;
+    --welcome-primary: 210 100% 60%; /* accent start ~#3399FF */
+    --welcome-primary-foreground: 0 0% 100%;
+    --welcome-primary-hover: 198 100% 70%; /* accent end ~#66CCFF */
+    --welcome-accent: 210 100% 96%; /* brighter ~#EFF7FF */
+    --welcome-border: 210 30% 90%;
+    
+    /* Gradients & Shadows */
+    --gradient-primary: linear-gradient(135deg, hsl(217, 91%, 60%), hsl(217, 91%, 70%));
+    /* Multi-tone auth gradient palette (light, subtle) */
+    --auth-c1: 206 98% 90%; /* #4facfe tint */
+    --auth-c2: 257 100% 95%; /* #8f60ff tint */
+    --auth-c3: 266 85% 94%; /* #a670f0 tint */
+    --auth-c4: 248 100% 96%; /* #bcaaff tint */
+    --auth-c5: 236 100% 92%; /* #6b73ff tint */
+    /* Panel sheen palette and button tokens */
+    --panel-c1: 248 100% 73%; /* #8a75ff */
+    --panel-c2: 206 97% 66%; /* #4facfe */
+    --panel-c3: 266 100% 82%; /* #c4a1ff */
+    --panel-c4: 222 100% 82%; /* #a4bfff */
+    /* Button gradient tokens (left->right) */
+    --btn-start: 206 97% 66%; /* #4facfe */
+    --btn-mid: 292 100% 65%; /* #e04fff */
+    --btn-end: 213 100% 74%; /* #7ab5ff */
+    --btn-glow: 270 100% 83%; /* ~#d9a7ff */
+
+    --auth-bg-start: 210 100% 98%;
+    --auth-bg-end: 210 100% 96%;
+    --accent-start: 210 100% 60%;
+    --accent-end: 198 100% 70%;
+    --gradient-auth: linear-gradient(135deg,
+      hsl(var(--auth-c1) / 1) 0%,
+      hsl(var(--auth-c2) / 0.95) 25%,
+      hsl(var(--auth-c3) / 0.95) 50%,
+      hsl(var(--auth-c4) / 1) 75%,
+      hsl(var(--auth-c5) / 0.95) 100%
+    );
+    /* Glossy panel overlay used on form and image containers */
+    --gradient-panel: linear-gradient(135deg,
+      hsl(var(--panel-c1) / 0.18) 0%,
+      hsl(var(--panel-c2) / 0.16) 35%,
+      hsl(var(--panel-c3) / 0.14) 70%,
+      hsl(var(--panel-c4) / 0.18) 100%
+    );
+    --shadow-primary: 0 4px 20px -4px hsl(217 91% 60% / 0.3);
+    --shadow-auth: 0 10px 30px -10px hsl(210 90% 65% / 0.28);
+    --shadow-soft: 0 8px 24px -12px hsl(210 90% 65% / 0.22);
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'Poppins', 'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* ICC Custom Utilities */
+.gradient-primary {
+  background: var(--gradient-primary);
+}
+
+.shadow-primary {
+  box-shadow: var(--shadow-primary);
+}
+
+.welcome-bg {
+  background: hsl(var(--welcome-bg));
+}
+
+.welcome-card {
+  background: hsl(var(--welcome-card));
+  border: 1px solid hsl(var(--welcome-border));
+}
+
+.welcome-button {
+  background-image: linear-gradient(135deg, hsl(var(--accent-start)), hsl(var(--accent-end)));
+  color: hsl(var(--welcome-primary-foreground));
+  border: 1px solid hsl(var(--welcome-border));
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.12s ease;
+}
+
+.welcome-button:hover {
+  background-image: linear-gradient(135deg, hsl(var(--accent-end)), hsl(var(--accent-start)));
+}
+
+.gradient-welcome {
+  background: var(--gradient-auth);
+}
+
+.shadow-welcome {
+  box-shadow: var(--shadow-auth);
+}
+
+/* Panel glossy overlays for form and image containers */
+.auth-panel {
+  position: relative;
+  border: 1px solid hsl(var(--welcome-border));
+  border-radius: 0.75rem; /* 12px */
+  background: hsl(var(--welcome-card));
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.auth-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-panel);
+  pointer-events: none;
+}
+
+/* Auth illustration helpers */
+.auth-illustration-bg {
+  background:
+    radial-gradient(800px 400px at 10% 0%, hsl(var(--panel-c2) / 0.16) 0%, transparent 60%),
+    var(--gradient-panel);
+  border: 1px solid hsl(var(--welcome-border));
+  border-radius: 0.75rem;
+}
+.machine-primary { fill: hsl(var(--welcome-primary)); }
+.machine-accent { fill: hsl(var(--welcome-accent)); }
+.machine-stroke { stroke: hsl(var(--welcome-primary)); }
+.machine-shadow { filter: drop-shadow(0 8px 24px hsl(var(--welcome-primary) / 0.35)); }
+/* Soft surfaces for Auth page only */
+.shadow-soft { box-shadow: var(--shadow-soft); }
+
+.auth-page input {
+  border-radius: 0.75rem; /* 12px */
+  box-shadow: var(--shadow-soft);
+  background: hsl(var(--card));
+  /* subtle glossy overlay */
+  background-image: linear-gradient(180deg, hsl(var(--panel-c1) / 0.10), hsl(var(--panel-c2) / 0.08));
+  background-blend-mode: soft-light;
+  border: 1px solid hsl(var(--welcome-border));
+  transition: all 0.25s ease;
+}
+.auth-page input:focus {
+  box-shadow: 0 0 0 4px hsl(var(--accent-start) / 0.15), var(--shadow-auth);
+  border-color: hsl(var(--accent-start));
+}
+.auth-page .welcome-button {
+  border-radius: 25px;
+  box-shadow: var(--shadow-soft);
+  /* Auth-only button gradient override (L→R with middle stop) */
+  background-image: linear-gradient(90deg,
+    hsl(var(--btn-start)) 0%,
+    hsl(var(--btn-mid)) 50%,
+    hsl(var(--btn-end)) 100%);
+  color: hsl(var(--welcome-primary-foreground));
+  font-weight: 600;
+  transition: all 0.3s ease-in-out;
+}
+.auth-page .welcome-button:hover {
+  box-shadow: 0 0 12px hsl(var(--btn-glow) / 0.7), var(--shadow-auth);
+  transform: translateY(-1px);
+}
+
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    @apply bg-background text-foreground;
+    max-width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+  }
+}

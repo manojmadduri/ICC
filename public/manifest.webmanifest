@@ -1,0 +1,36 @@
+{
+  "name": "ICC Portal",
+  "short_name": "ICC Portal",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "hsl(217, 91%, 60%)",
+  "background_color": "hsl(0, 0%, 100%)",
+  "icons": [
+    {
+      "src": "/lovable-uploads/f079b9f9-9f8e-471d-9331-dec8a6292f21.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/lovable-uploads/f079b9f9-9f8e-471d-9331-dec8a6292f21.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/lovable-uploads/f079b9f9-9f8e-471d-9331-dec8a6292f21.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/lovable-uploads/f079b9f9-9f8e-471d-9331-dec8a6292f21.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
